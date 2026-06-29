@@ -1,43 +1,51 @@
-# Projet de Prediction de Churn Client - Secteur Telecom
+# 📞 Telco Customer Churn Predictor
 
-## Description du Projet
-Ce projet vise à prédire le départ des clients (churn) pour une entreprise de télécommunications. L'objectif est d'identifier les profils à risque pour permettre la mise en place de stratégies de rétention adaptées. 
+[![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E.svg?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![Flask](https://img.shields.io/badge/Flask-000000.svg?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED.svg?logo=docker&logoColor=white)](https://www.docker.com/)
 
-Le projet couvre l'ensemble du cycle de vie des données, incluant l'analyse exploratoire, le prétraitement via une pipeline Scikit-Learn, et la mise à disposition du modèle via une API Flask conteneurisée avec Docker.
+Solution d'apprentissage automatique de bout en bout conçue pour prédire la résiliation des clients (churn) dans le domaine des télécommunications, déployée sous forme d'API Flask isolée par Docker.
 
-## Organisation des Fichiers
-Le projet est organisé de la manière suivante :
+---
 
-* **churn_analysis.ipynb** : Analyse exploratoire (EDA), nettoyage des données, entraînement du modèle supervisé et segmentation par clustering.
-* **models/model.pkl** : Pipeline de production sauvegardée (incluant les transformations et le modèle).
-* **api/main.py** : Script de l'API Flask pour servir les prédictions.
-* **api/test_api.py** : Script de test permettant de valider le fonctionnement de l'API.
-* **requirements.txt** : Liste des dépendances Python.
-* **Dockerfile** : Configuration pour la création de l'image Docker.
+## 🏗️ Architecture & Flux
 
-## Installation et Utilisation
+```mermaid
+graph TD
+    Raw["📊 Données Brutes (Telco CSV)"]
+    Prep["⚙️ Pipeline Scikit-Learn (Imputer + Scaler + Encoder)"]
+    Model["🧠 Modèle Prédictif (Random Forest / LogReg)"]
+    API["🌐 Serveur API Flask"]
+    Docker["🐳 Conteneur Docker"]
 
-### Installation classique
-1. Installer les dépendances :
+    Raw --> Prep
+    Prep --> Model
+    Model -->|Sauvegarde pickle| API
+    API -->|Déploiement| Docker
+    Docker -->|Port 5000 /predict| Client["👤 Utilisateur / Application Externe"]
+```
+
+## 📂 Structure du Dépôt
+- `churn_analysis.ipynb` : Carnet d'analyse exploratoire des données (EDA) et entraînements.
+- `models/model.pkl` : Fichier binaire du modèle entraîné et sérialisé.
+- `api/main.py` : Code serveur Flask exposant l'API de prédiction `/predict`.
+- `Dockerfile` : Recette d'image Docker pour l'API Flask.
+- `requirements.txt` : Dépendances Python.
+
+---
+
+## ⚡ Lancement Rapide (Docker)
+
 ```bash
-pip install -r requirements.txt
+# Construire l'image Docker
+docker build -t telco-churn-api .
 
-Lancer l'API :
+# Lancer le conteneur
+docker run -p 5000:5000 telco-churn-api
+```
 
-Bash
-./.venv/bin/python api/main.py
-Tester l'API (dans un autre terminal) :
+---
 
-Bash
-./.venv/bin/python api/test_api.py
-Utilisation avec Docker
-Docker permet d'éviter les problèmes de versions de bibliothèques entre les machines.
-
-Construire l'image :
-
-Bash
-docker build -t churn-api .
-Lancer le conteneur :
-
-Bash
-docker run -p 5000:5000 churn-api
+## 👥 Auteur
+- **Samy HALIT** ([@Sglinggling](https://github.com/Sglinggling))
